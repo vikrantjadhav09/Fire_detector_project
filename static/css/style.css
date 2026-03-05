@@ -1,0 +1,339 @@
+:root {
+    --primary: #FF4D00;
+    --primary-glow: rgba(255, 77, 0, 0.4);
+    --bg-dark: #0A0B0E;
+    --card-bg: #15181F;
+    --sidebar-bg: #0E1015;
+    --text-main: #E2E4E9;
+    --text-dim: #9499A1;
+    --accent-red: #FF3B30;
+    --accent-green: #34C759;
+    --border: #232832;
+    --glass: rgba(21, 24, 31, 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 260px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+    text-decoration: none;
+}
+
+.fire-icon {
+    font-size: 1.8rem;
+    color: var(--primary);
+    filter: drop-shadow(0 0 8px var(--primary-glow));
+}
+
+.logo-text {
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #fff 0%, #ff8c00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    list-style: none;
+    flex-grow: 1;
+}
+
+.nav-links li {
+    margin-bottom: 0.5rem;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.nav-links li.active a, .nav-links a:hover {
+    background: rgba(255, 77, 0, 0.1);
+    color: var(--text-main);
+}
+
+.nav-links li.active a i {
+    color: var(--primary);
+}
+
+/* Main Dashboard Styling */
+.main-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 2.5rem;
+    position: relative;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+}
+
+.page-title h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.page-title p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.alert-badge {
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    background: rgba(52, 199, 89, 0.15);
+    color: var(--accent-green);
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid var(--accent-green);
+}
+
+.alert-badge.danger {
+    background: rgba(255, 59, 48, 0.2);
+    color: var(--accent-red);
+    border-color: var(--accent-red);
+    animation: flash 1s infinite alternate;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.feed-container {
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid var(--border);
+}
+
+.card-header {
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.video-wrapper {
+    position: relative;
+    aspect-ratio: 16/9;
+}
+
+#video-feed {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Overlay & Warning */
+.overlay-warning {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.overlay-warning.active {
+    opacity: 1;
+}
+
+.warning-content {
+    text-align: center;
+    color: #fff;
+}
+
+.warning-content i {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255,0,0,0.8);
+}
+
+.warning-content h2 {
+    font-size: 3rem;
+    font-weight: 900;
+}
+
+/* Stats Panel */
+.side-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.pixel-stat {
+    display: flex;
+    justify-content: space-between;
+    margin: 1.5rem 0 0.5rem;
+}
+
+.pixel-stat .value {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: var(--border);
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    box-shadow: 0 0 15px var(--primary-glow);
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.card.status-card {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    transition: all 0.5s ease;
+}
+
+.status-card.standby { background: rgba(52, 199, 89, 0.05); border-color: var(--accent-green); }
+.status-card.danger { background: rgba(255, 59, 48, 0.1); border-color: var(--accent-red); }
+
+.status-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.standby .status-icon { color: var(--accent-green); }
+.danger .status-icon { color: var(--accent-red); }
+
+/* Buttons & Utils */
+.btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+}
+
+.btn:active { transform: scale(0.98); }
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+@keyframes flash {
+    from { opacity: 1; }
+    to { opacity: 0.5; }
+}
+
+.pulsate {
+    animation: pulse 2s infinite alternate ease-in-out;
+}
+
+/* Banner */
+.alert-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--accent-red);
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+    font-weight: 800;
+    z-index: 1000;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.alert-banner.active {
+    transform: translateY(0);
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FireGuard AI | Advanced Fire Detection Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-mode">
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="logo">
+            <i class="fas fa-fire-alt fire-icon pulsate"></i>
+            <span class="logo-text">FireGuard AI</span>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="#"><i class="fas fa-desktop"></i> Monitoring</a></li>
+            <li><a href="#"><i class="fas fa-history"></i> Alerts Log</a></li>
+            <li><a href="#"><i class="fas fa-sliders-h"></i> Settings</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="status-indicator">
+                <span class="dot live"></span>
+                <span>System Status: <span id="sys-status">Standby</span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-nav">
+            <div class="page-title">
+                <h1>Live Monitoring Dashboard</h1>
+                <p>Real-time fire detection and visual analysis</p>
+            </div>
+            <div class="user-profile">
+                <div class="alert-badge" id="active-alert-badge">NORMAL</div>
+                <div class="avatar">Admin</div>
+            </div>
+        </header>
+
+        <section class="dashboard-grid">
+            <!-- Video Feed Container -->
+            <div class="card feed-container">
+                <div class="card-header">
+                    <h3><i class="fas fa-video"></i> Live Visual Feed</h3>
+                    <div class="feed-controls">
+                        <span class="res-tag">HD 720p</span>
+                        <span class="fps-tag">30 FPS</span>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <img src="{{ url_for('video_feed') }}" alt="Live Feed" id="video-feed">
+                    <div class="overlay-warning" id="fire-overlay">
+                        <div class="warning-content">
+                            <i class="fas fa-exclamation-triangle pulse"></i>
+                            <h2>FIRE DETECTED!</h2>
+                            <p>Immediate Action Required</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Panels -->
+            <div class="side-panels">
+                <div class="card stats-card">
+                    <h3><i class="fas fa-chart-line"></i> Detection Analytics</h3>
+                    <div class="pixel-stat">
+                        <span class="label">Flame-Color Pixels:</span>
+                        <span class="value" id="pixel-count">0</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="pixel-meter"></div>
+                        </div>
+                    </div>
+                    <div class="pixel-threshold">
+                        <span class="label">Detection Threshold:</span>
+                        <span class="value">25,000</span>
+                    </div>
+                </div>
+
+                <div class="card status-card standby" id="status-card">
+                    <div class="status-content">
+                        <i class="fas fa-shield-alt status-icon" id="main-status-icon"></i>
+                        <h2 id="main-status-text">SYSTEM SECURE</h2>
+                        <p id="main-status-detail">Monitoring environment for fire markers...</p>
+                    </div>
+                </div>
+
+                <div class="card action-card">
+                    <h3><i class="fas fa-cog"></i> Quick Controls</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="reset-btn">Reset Sensors</button>
+                        <button class="btn btn-outline" id="mute-btn"><i class="fas fa-volume-up"></i> Test Audio</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notification Banner -->
+        <div class="alert-banner" id="fire-banner">
+            <div class="banner-content">
+                <i class="fas fa-door-open"></i>
+                <span>EMERGENCY: EVACUATE THE BUILDING IMMEDIATELY</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
